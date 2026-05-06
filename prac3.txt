@@ -1,0 +1,10 @@
+trigger EmailTrigger on boy__c (before insert) {
+    for(boy__c b : Trigger.new) {
+        if(String.isNotBlank(b.Email__c)) {
+            b.Email__c = b.Email__c.toLowerCase();
+        }
+    }
+}
+
+
+boy c b = new boy c(Name='Test', Email c='MIHIR@GMAIL.COM'); insert b; 

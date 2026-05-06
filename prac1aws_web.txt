@@ -1,0 +1,19 @@
+sudo yum update -y
+sudo yum install httpd -y
+
+sudo systemctl start httpd
+sudo systemctl enable httpd
+
+sudo systemctl status httpd
+
+mkdir ~/temp
+cd ~/temp
+
+sudo yum install git -y 
+git clone https://github.com/Mihirabhale/TinDog.git
+
+cd TinDog
+
+sudo cp -r * /var/www/html/
+
+sudo systemctl restart httpd
